@@ -29,7 +29,7 @@ Updated 2026-11-27. Development computer: Linux Mint.
   or when shown again, which covers a second browser. A refused page shows a banner
   asking to reload.
 
-## Latest work: Super L.E.O. Math (`feature/number-jump-math`, not committed)
+## Latest work: Super L.E.O. Learning (`feature/number-jump-math`, PR #5, open, not merged)
 
 ### Spelling and grammar (added 2026-11-28, HA app 1.3.0)
 
