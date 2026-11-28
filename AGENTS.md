@@ -47,6 +47,8 @@ Run on Linux with `libjavascriptcoregtk-4.1` installed (the JS suites run the re
 ```sh
 python3 -B tests/test_world.py
 python3 -B tests/test_game.py
+python3 -B tests/test_math.py
+python3 -B -m unittest tests/test_math_server.py -v
 python3 -B tests/test_audio.py
 python3 -B tests/test_folder_sync.py
 python3 -B -m unittest discover -s tests -p test_folder_server.py -v
