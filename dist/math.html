@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Super L.E.O. · Learning</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="math.css"><body class="math-page">
+<header><a class="brand" href="math.html"><span class="logo">±</span> SUPER L.E.O.</a><span class="mode-switch" role="group" aria-label="Game"><button id="mode-line" aria-pressed="true">📏 Number line</button><button id="mode-frames" aria-pressed="false">🔟 Ten frames</button><button id="mode-spell" aria-pressed="false">🔤 Spelling</button><button id="mode-grammar" aria-pressed="false">✏️ Grammar</button></span><button id="open-players"><span id="player-chip">👤 Players</span></button><button id="open-settings">⚙ Settings</button><button id="open-report">📊 Grown-ups</button></header>
+<main>
+<section class="workshop math-stage">
+ <div class="stagebar"><span id="round-label">PROBLEM 1 OF 10</span><span id="progress" aria-hidden="true"></span><span id="stars">⭐ 0</span></div>
+ <div class="canvas-wrap">
+  <canvas id="math-canvas" width="1200" height="560" aria-label="A number line made of platforms. Super L.E.O. stands on the starting number; the flagpole is at the end."></canvas>
+  <form id="sky-problem" class="sky-problem" autocomplete="off"><span id="equation"></span><button id="go" class="primary" type="submit">Go!</button></form>
+  <p id="feedback" class="math-feedback" role="status"></p>
+  <div id="map-panel" class="map-panel"><p class="eyebrow" id="map-name">NUMBER ISLAND</p><p id="map-note"></p><button id="play-level" class="primary">▶ Play level 1</button></div>
+  <div id="solved" class="game-over" hidden><div><p class="eyebrow">SUPER L.E.O.</p><h2 id="solved-title"></h2><p id="solved-note"></p><button id="next" class="primary">Back to the map →</button></div></div>
+  <div id="round-done" class="game-over" hidden><div><p class="eyebrow">COURSE COMPLETE</p><h2 id="round-title"></h2><p id="round-note"></p><ol id="round-list"></ol><button id="again" class="primary">▶ Play again</button> <button id="change">⚙ Settings</button></div></div>
+ </div>
+ <div class="math-controls"><div id="pad" class="pad"></div><button id="hint">💡 Show the hops</button><button id="skip" hidden>⏭ Skip</button></div>
+</section>
+<p class="math-tip" id="math-tip"></p>
+<p class="math-save" id="save-status" role="status"></p>
+<p class="math-links"><a href="index.html">← Level builder</a> · <a href="map.html">World Maker</a></p>
+</main>
+<dialog id="settings"><form id="settings-form" method="dialog">
+ <h2>Settings</h2>
+ <fieldset><legend>Game</legend>
+  <label><input type="radio" name="mode" value="line"> 📏 Number line (hop along platforms)</label>
+  <label><input type="radio" name="mode" value="frames"> 🔟 Ten frames (fill them up or bust them down)</label>
+  <label><input type="radio" name="mode" value="spell"> 🔤 Spelling (hop on the letters)</label>
+  <label><input type="radio" name="mode" value="grammar"> ✏️ Grammar (hop on the right word)</label>
+ </fieldset>
+ <fieldset data-for="spell grammar"><legend>Word level</legend>
+  <label><input type="radio" name="wstage" value="auto"> Let the game choose</label>
+  <label><input type="radio" name="wstage" value="1"> 🐚 Shell</label>
+  <label><input type="radio" name="wstage" value="2"> ⭐ Starfish</label>
+  <label><input type="radio" name="wstage" value="3"> 🐢 Turtle</label>
+  <label><input type="radio" name="wstage" value="4"> 🐬 Dolphin</label>
+  <label><input type="radio" name="wstage" value="5"> 🐋 Whale</label>
+ </fieldset>
+ <fieldset data-for="spell"><legend>Spelling words</legend>
+  <label><input type="radio" name="wsource" value="both"> Game words and our list</label>
+  <label><input type="radio" name="wsource" value="built"> Game words only</label>
+  <label><input type="radio" name="wsource" value="mine"> Our list only</label>
+  <label class="word-list"><span>Our list: one word per line. Add a sentence after a colon if you like, e.g. <em>ship: The ship sailed away.</em></span><textarea id="word-list" rows="5" maxlength="3000" spellcheck="false"></textarea></label>
+ </fieldset>
+ <fieldset data-for="grammar"><legend>Grammar skills</legend>
+  <label><input type="checkbox" name="wskill" value="caps"> Capitals &amp; punctuation</label>
+  <label><input type="checkbox" name="wskill" value="sound"> Sound-alike words (their, there, they’re)</label>
+  <label><input type="checkbox" name="wskill" value="parts"> Parts of speech (noun, verb, adjective)</label>
+  <label><input type="checkbox" name="wskill" value="forms"> Word forms (mice, went, she runs)</label>
+ </fieldset>
+ <fieldset data-for="line frames"><legend>Kind of problem</legend>
+  <label><input type="radio" name="op" value="add"> Adding (3 + 4)</label>
+  <label><input type="radio" name="op" value="sub"> Taking away (7 − 4)</label>
+  <label><input type="radio" name="op" value="mix"> Both</label>
+  <label><input type="radio" name="op" value="missing"> How many more? (3 + ? = 7)</label>
+ </fieldset>
+ <fieldset data-for="line frames"><legend>Numbers</legend>
+  <label><input type="radio" name="max" value="5"> 0 to 5</label>
+  <label><input type="radio" name="max" value="10"> 0 to 10</label>
+  <label><input type="radio" name="max" value="20"> 0 to 20</label>
+ </fieldset>
+ <fieldset><legend>Levels on the map</legend>
+  <label><input type="radio" name="round" value="5"> 5</label>
+  <label><input type="radio" name="round" value="10"> 10</label>
+ </fieldset>
+ <button class="primary" value="start">▶ Start a new course</button> <button value="cancel">Cancel</button>
+</form></dialog>
+<dialog id="players"><form method="dialog">
+ <h2 id="players-title">Who’s playing?</h2>
+ <div id="player-list" class="player-list"></div>
+ <button type="button" id="add-player">＋ New player</button> <button type="button" id="close-players">Close</button>
+ <div id="player-edit" class="player-edit" hidden>
+  <label class="player-name-field">Name <input id="player-name" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
+  <p id="player-note" class="player-note" role="alert"></p>
+  <fieldset><legend>Play as</legend><div id="hero-choices" class="hero-choices"></div></fieldset>
+  <button type="button" class="primary" id="save-player">▶ Let’s play!</button> <button type="button" id="cancel-player">Back</button> <button type="button" id="remove-player">Remove player</button>
+ </div>
+</form></dialog>
+<dialog id="report"><form method="dialog"><h2 id="report-title">Practice report</h2><div id="report-body"></div><button class="primary" value="close">Close</button> <button type="button" id="reset-memory">Erase practice memory</button></form></dialog>
+<script src="folder-bootstrap.js"></script><script src="folder-store.js"></script><script src="sound.js"></script><script src="words-core.js"></script><script src="math-core.js"></script><script src="math.js"></script><script src="words.js"></script></body></html>
