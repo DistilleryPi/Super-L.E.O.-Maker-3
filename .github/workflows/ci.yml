@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install JavaScriptCore
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libjavascriptcoregtk-4.1-0
+      - name: Run test suites
+        run: |
+          python3 -B tests/test_world.py
+          python3 -B tests/test_game.py
+          python3 -B tests/test_audio.py
+          python3 -B tests/test_folder_sync.py
+          python3 -B -m unittest discover -s tests -p 'test_*_server.py' -v
