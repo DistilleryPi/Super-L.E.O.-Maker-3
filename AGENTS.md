@@ -38,6 +38,7 @@ files are not shared state. Update the handoff when completing work.
   push, open PRs and merge only when the user authorizes it; one does not imply the next.
 - Global git has no author identity. Use the author shown on existing commits
   (`git log -1 --format='%an <%ae>'`) with `git -c user.name=... -c user.email=...`.
+- Clearly identify yourself (e.g., Claude, Codex, Antigravity) on every PR review, PR comment, and issue comment you post.
 
 ## Validation
 
